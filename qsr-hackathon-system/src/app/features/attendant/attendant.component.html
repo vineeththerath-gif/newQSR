@@ -1,0 +1,116 @@
+<div class="attendant">
+  <div class="main-content">
+    <div class="header-section">
+      <h1 class="page-title">SmartServe Attendant</h1>
+      <p class="subtitle">Manage tables, orders, and services</p>
+    </div>
+
+    <div class="tables-overview">
+      <h2 class="section-title">All Tables</h2>
+      <div class="tables-grid">
+        <div *ngFor="let t of tables | slice:0:4" 
+          (click)="select(t)" 
+          [class.selected]="selected?.id===t.id" 
+          class="table-card"
+          [class.available]="!t.occupied && !t.cleaningRequired"
+          [class.occupied]="t.occupied"
+          [class.cleaning]="t.cleaningRequired">
+          <div class="card-header">
+            <div class="table-name">{{ t.name }}</div>
+            <div class="seats-badge">{{ t.seats }} seats</div>
+          </div>
+          <div class="card-status">
+            {{ t.occupied ? 'Occupied' : (t.cleaningRequired ? 'Cleaning' : 'Available') }}
+          </div>
+          <div class="card-actions">
+            <span *ngIf="t.order && t.order.length > 0" class="order-count">{{ t.order.length }} items</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="selected" class="modal-overlay" (click)="select(null)">
+    <div class="right-panel modal" (click)="$event.stopPropagation()">
+      <div class="panel-topline">
+        <div class="ws-status" [class.connected]="wsConnected">
+          {{ wsConnected ? 'WS Connected' : 'WS Disconnected' }}
+        </div>
+        <div class="panel-actions">
+          <button class="btn-small" (click)="tableService.refreshTables()">Refresh Tables</button>
+        </div>
+      </div>
+      <div class="panel-header">
+        <h3>{{ selected.name }}</h3>
+        <button class="close-btn" (click)="select(null)">✕</button>
+      </div>
+
+      <div class="panel-content">
+        <div class="info-section">
+          <div class="info-row">
+            <span class="label">Seats:</span>
+            <span class="value">{{ selected.seats }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Status:</span>
+            <span class="value status" [ngClass]="selected.occupied ? 'occupied' : (selected.cleaningRequired ? 'cleaning' : 'available')">
+              {{ selected.status ? selected.status : (selected.occupied ? 'Occupied' : (selected.cleaningRequired ? 'Cleaning' : 'Available')) }}
+            </span>
+          </div>
+        </div>
+
+        <div class="control-section">
+          <h4>Table Controls</h4>
+          <div class="control-buttons">
+            <button class="btn btn-primary" (click)="toggleOccupied(selected)">
+              {{ selected.occupied ? 'Mark Empty' : 'Mark Occupied' }}
+            </button>
+            <button class="btn btn-secondary" (click)="toggleCleaning(selected)">
+              {{ selected.cleaningRequired ? 'Mark Clean' : 'Mark Cleaning' }}
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-section">
+          <h4>Add Items</h4>
+          <div class="menu-grid">
+            <button *ngFor="let p of catalog" class="menu-item" (click)="addProduct(selected, p)">
+              <div class="item-name">{{ p.name }}</div>
+              <div class="item-price">{{ p.price | currency }}</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="order-section">
+          <div class="order-header">
+            <h4>Order</h4>
+            <button class="btn-small btn-danger" (click)="clearOrder(selected)" *ngIf="(selected.order?.length || 0) > 0">
+              Clear All
+            </button>
+          </div>
+          <div *ngIf="(selected.order?.length || 0) === 0" class="no-items">
+            No items ordered
+          </div>
+          <div *ngIf="(selected.order?.length || 0) > 0" class="order-list">
+            <div *ngFor="let it of selected.order" class="order-item">
+              <div class="item-details">
+                <span class="item-name">{{ it.name }}</span>
+                <span class="item-qty">x{{ it.qty }}</span>
+              </div>
+              <span class="item-total">{{ (it.qty * it.price) | currency }}</span>
+            </div>
+            <div class="order-total">
+              <span>Subtotal:</span>
+              <span class="amount">{{ totalFor(selected) | currency }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="qr-section" *ngIf="(selected.order?.length || 0) > 0">
+          <h4>QR Code</h4>
+          <img [src]="qrFor(selected)" alt="qr" class="qr-image" />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<!-- Root application template (clean). Header, outlet, footer. -->
+<style>
+  :host {
+    --gray-900: #0f172a;
+    --gray-700: #374151;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    box-sizing: border-box;
+  }
+
+  main {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding-bottom: 4rem; /* space for footer */
+  }
+
+  .content { width: 100%; }
+</style>
+
+<app-header></app-header>
+
+<app-notification-display></app-notification-display>
+
+<main class="main">
+  <div class="content"><router-outlet></router-outlet></div>
+</main>
+
+<app-footer></app-footer>

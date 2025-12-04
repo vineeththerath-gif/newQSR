@@ -1,0 +1,43 @@
+<section class="front">
+  <div class="top-section">
+    <h1 class="title">SmartServe Floor Status</h1>
+    <div class="summary-grid">
+      <div class="summary-card total">
+        <div class="label">Total Tables</div>
+        <div class="number">{{ tableService.getSummary().total }}</div>
+      </div>
+      <div class="summary-card available">
+        <div class="label">Available</div>
+        <div class="number">{{ tableService.getSummary().available }}</div>
+      </div>
+      <div class="summary-card occupied">
+        <div class="label">Occupied</div>
+        <div class="number">{{ tableService.getSummary().occupied }}</div>
+      </div>
+      <div class="summary-card cleaning">
+        <div class="label">Cleaning</div>
+        <div class="number">{{ tableService.getSummary().cleaning }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tables-section">
+    <h2 class="section-title">Table Status</h2>
+    <div class="tables-grid" role="list">
+      <ng-container *ngFor="let table of tableService.getAll() | slice:0:4">
+        <article role="listitem" class="table-card" 
+          [class.available]="!table.occupied && !table.cleaningRequired" 
+          [class.occupied]="table.occupied" 
+          [class.cleaning]="table.cleaningRequired">
+          <div class="card-header">
+            <div class="table-name">{{ table.name }}</div>
+            <div class="seats-info">{{ table.seats }} <span>seats</span></div>
+          </div>
+          <div class="card-body">
+            <div class="status-badge">{{ table.status ? table.status : (table.occupied ? 'Occupied' : (table.cleaningRequired ? 'Cleaning' : 'Available')) }}</div>
+          </div>
+        </article>
+      </ng-container>
+    </div>
+  </div>
+</section>

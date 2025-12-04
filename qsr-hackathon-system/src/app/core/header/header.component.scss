@@ -1,0 +1,28 @@
+
+.app-header {
+	width: 100%;
+	padding: 0.75rem 1.25rem;
+	background: linear-gradient(90deg, rgba(119,2,255,0.12), rgba(204,38,213,0.06));
+	border-bottom: 1px solid rgba(0,0,0,0.06);
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	box-shadow: 0 2px 6px rgba(16,24,40,0.03);
+}
+
+.app-header h1 {
+	margin: 0;
+	font-size: 1.25rem;
+	color: var(--gray-900, #111);
+	font-weight: 700;
+	letter-spacing: -0.02rem;
+	background: linear-gradient(90deg, #7702FF, #FF41F8 60%, #F0060B);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.app-header .nav{margin-left:auto;display:flex;gap:12px}
+.app-header .nav a{color:var(--gray-700,#444);text-decoration:none;padding:8px 12px;border-radius:6px}
+.app-header .nav a:hover{background:rgba(0,0,0,0.04)}
+
